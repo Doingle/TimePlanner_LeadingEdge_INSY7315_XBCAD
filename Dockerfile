@@ -1,4 +1,4 @@
-﻿FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY Directory.Build.props ./
 COPY TimePlanner.Core/TimePlanner.Core.csproj TimePlanner.Core/
@@ -14,4 +14,4 @@ COPY --from=build /app .
 RUN mkdir -p /home/app/.aspnet/DataProtection-Keys && chown -R $APP_UID /home/app/.aspnet
 USER $APP_UID
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "TimePlanner.Dashboard.dll"]Get-Item Dockerfile
+ENTRYPOINT ["dotnet", "TimePlanner.Dashboard.dll"]
