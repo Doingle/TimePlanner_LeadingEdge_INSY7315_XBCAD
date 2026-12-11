@@ -320,6 +320,15 @@ namespace TimePlanner.Core.Tests.Sync
         }
 
         //-----------------------------
+        //default dashboard address points at the Leading Edge host over https
+        [Fact]
+        public void DefaultDashboardUrl_PointsAtLeadingEdgeOverHttps()
+        {
+            Assert.Equal("https://timeplanner.lab.ledge.co.za", SyncServiceCollectionExtensions.DefaultDashboardUrl);
+            Assert.StartsWith("https://", SyncServiceCollectionExtensions.DefaultDashboardUrl, StringComparison.OrdinalIgnoreCase);
+        }
+
+        //-----------------------------
         //sign in stores access token refresh token and expiry dates
         [Fact]
         public async Task SignIn_StoresRefreshTokenAndExpiry()
